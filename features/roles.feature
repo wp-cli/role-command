@@ -84,6 +84,19 @@ Feature: Manage WordPress roles
       Success: No roles needed resetting.
       """
 
+    When I run `wp role reset --all custom-role author`
+    Then STDOUT should be:
+      """
+      Custom role 'custom-role' not affected.
+      No changes necessary for 'administrator' role.
+      No changes necessary for 'editor' role.
+      No changes necessary for 'author' role.
+      No changes necessary for 'contributor' role.
+      No changes necessary for 'subscriber' role.
+      Success: No roles needed resetting.
+      """
+    And STDERR should be empty
+
     When I try `wp role reset custom-role`
     Then STDERR should contain:
       """
