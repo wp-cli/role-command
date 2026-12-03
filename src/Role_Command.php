@@ -295,6 +295,7 @@ class Role_Command extends WP_CLI_Command {
 		$before        = [];
 
 		if ( Utils\get_flag_value( $assoc_args, 'all' ) ) {
+			$args = [];
 			foreach ( $default_roles as $role ) {
 				$before[ $role ] = get_role( $role );
 				remove_role( $role );
