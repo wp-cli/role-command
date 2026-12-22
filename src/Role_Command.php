@@ -353,7 +353,7 @@ class Role_Command extends WP_CLI_Command {
 			populate_roles();
 
 			// Restore the preserved roles.
-			foreach ( $preserve as $k => $roleobj ) {
+			foreach ( $preserve as $roleobj ) {
 				// Re-remove after populating.
 				if ( $roleobj instanceof \WP_Role ) {
 					remove_role( $roleobj->name );
@@ -368,6 +368,7 @@ class Role_Command extends WP_CLI_Command {
 		$num_reset    = 0;
 		$args         = array_unique( $args );
 		$num_to_reset = count( $args );
+		$after        = [];
 		foreach ( $args as $role_key ) {
 			$after[ $role_key ] = get_role( $role_key );
 
