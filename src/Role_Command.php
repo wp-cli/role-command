@@ -368,6 +368,7 @@ class Role_Command extends WP_CLI_Command {
 		$num_reset    = 0;
 		$args         = array_unique( $args );
 		$num_to_reset = count( $args );
+		$after        = [];
 		foreach ( $args as $role_key ) {
 			$after[ $role_key ] = get_role( $role_key );
 
